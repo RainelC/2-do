@@ -1,4 +1,5 @@
 import express from 'express';
+import db from './config/database';
 import toDoList from './routes/to-do';
 
 const host = process.env.HOST ?? 'localhost';
@@ -10,8 +11,10 @@ app.use('/api/to-do_list', toDoList);
 
 app.get('/', (req, res) => {
   res.send({ message: 'Bienvenido' });
-});
+});                           
 
 app.listen(port, host, () => {
   console.log(`[ ready ] http://${host}:${port}`);
 });
+
+db
