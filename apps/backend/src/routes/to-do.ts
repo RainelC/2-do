@@ -1,8 +1,9 @@
 import express from 'express';
-import { getToDoList } from '../controllers/to-do.controller';
+import { addToDo, getToDoList } from '../controllers/to-do.controller';
 
 const router = express.Router();
 
-router.get('/', getToDoList)
+router.get('/', getToDoList);
+router.post('/', addToDo);
 
 export default router;
