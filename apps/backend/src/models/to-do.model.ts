@@ -10,9 +10,9 @@ export interface ToDo extends Document {
 
 const toDoSchema = new Schema<ToDo>({
   title: { type: String, required: true },
-  content: { type: String, required: true },
+  content: { type: String, required: true},
   date: { type: Date, required: true },
-  completed: { type: Boolean, required: true },
+  completed: { type: Boolean, required: false, default: false },
 });
 
 export default mongoose.model<ToDo>("ToDo", toDoSchema);
